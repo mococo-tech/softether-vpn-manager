@@ -1,0 +1,17 @@
+{
+  "AccountName": "VPN接続設定名",
+  "VpnAdapterName": "VPN - VPN Client",
+  "VpnGateway": "VpnGatewayのホスト名またはIP",
+  "VpnCmdPath": "C:\\Program Files\\SoftEther VPN Client\\vpncmd.exe",
+  "TimeoutSec": 30,
+  "DisableIPv6": true,
+  "VpnRoutes": [
+    { "Network": "Vpnを介したいIP", "Mask": "IPのサブネットマスク", "Prefix": 24 }
+  ],
+  "ServerHost": "VPNサーバのホスト名またはIP",
+  "ServerPort": 443,
+  "HubName": "仮想HUB名",
+  "AuthUsername": "ユーザー名",
+  "AuthPassword": "パスワード",
+  "NicName": "VPN"
+}
