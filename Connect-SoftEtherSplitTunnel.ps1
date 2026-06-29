@@ -40,7 +40,7 @@ $vpnAdapter = Get-NetAdapter -Name $VpnAdapterName -ErrorAction SilentlyContinue
 $vpnIp = Get-NetIPAddress -InterfaceAlias $VpnAdapterName -AddressFamily IPv4 -ErrorAction SilentlyContinue
 if ($vpnAdapter -and $vpnAdapter.Status -eq "Up" -and $vpnIp) {
     Write-Host "VPN は既に接続中です。(IP: $($vpnIp.IPAddress))" -ForegroundColor Yellow
-    Write-Host "再接続する場合は先に Disconnect-SoftEtherSplitTunnel.ps1 を実行してください。" -ForegroundColor Yellow
+    Write-Host "再接続する場合は先に Disconnect-SoftEther.ps1 を実行してください。" -ForegroundColor Yellow
     exit 0
 }
 

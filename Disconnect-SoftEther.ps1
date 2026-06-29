@@ -1,6 +1,6 @@
 ﻿#Requires -RunAsAdministrator
-# Disconnect-SoftEtherSplitTunnel.ps1
-# SoftEther VPN を切断し、スプリットトンネル設定を解除する
+# Disconnect-SoftEther.ps1
+# SoftEther VPN を切断し、ルーティング設定を復元する（スプリット／フルトンネル共用）
 
 $ErrorActionPreference = "Stop"
 
@@ -73,12 +73,23 @@ if ($vpnDefault) {
 
 # 3. IPv6 を再有効化
 if ($config.DisableIPv6) {
-    Write-Host "[3/4] IPv6 を再有効化します: $VpnAdapterName" -ForegroundColor Cyan
+    Write-Host "[3/5] IPv6 を再有効化します: $VpnAdapterName" -ForegroundColor Cyan
     Enable-NetAdapterBinding -Name $VpnAdapterName -ComponentID ms_tcpip6 -ErrorAction SilentlyContinue
 }
 
-# 4. VPN切断
-Write-Host "[4/4] VPN接続を切断します: $AccountName" -ForegroundColor Cyan
+# 4. VPNアダプタのインターフェースメトリックを自動に戻す
+#    スプリットトンネルで設定した 9999 を残すと、後で手動フルトンネル接続したときに
+#    VPNのデフォルトルートが負けて全経路VPN化に失敗するため、ここでクリアする。
+Write-Host "[4/5] VPNアダプタのメトリックを自動に戻します: $VpnAdapterName" -ForegroundColor Cyan
+if ($vpnAdapter) {
+    Set-NetIPInterface -InterfaceIndex $vpnAdapter.ifIndex -AutomaticMetric Enabled -ErrorAction SilentlyContinue
+    Write-Host "  メトリックを自動 (AutomaticMetric) に戻しました。" -ForegroundColor Green
+} else {
+    Write-Host "  VPNアダプタが見つからないためスキップしました。" -ForegroundColor DarkGray
+}
+
+# 5. VPN切断
+Write-Host "[5/5] VPN接続を切断します: $AccountName" -ForegroundColor Cyan
 Invoke-VpnCmd AccountDisconnect, $AccountName | Out-Null
 
 Write-Host "`nVPN切断が完了しました。" -ForegroundColor Green

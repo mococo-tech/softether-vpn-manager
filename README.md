@@ -60,11 +60,14 @@ Copy-Item vpn-config.example.json vpn-config.json
 管理者権限の PowerShell で実行してください。
 
 ```powershell
-# VPN 接続 & スプリットトンネル構成
+# VPN 接続 & スプリットトンネル構成（普段使い：必要なネットワークだけ VPN 経由）
 .\Connect-SoftEtherSplitTunnel.ps1
 
-# VPN 切断 & 設定復元
-.\Disconnect-SoftEtherSplitTunnel.ps1
+# VPN 接続 & フルトンネル構成（一時的に全トラフィックを VPN 経由にする）
+.\Connect-SoftEtherFullTunnel.ps1
+
+# VPN 切断 & 設定復元（スプリット／フルトンネル共用）
+.\Disconnect-SoftEther.ps1
 ```
 
 ### Connect の処理フロー
